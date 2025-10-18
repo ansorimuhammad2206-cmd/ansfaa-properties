@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ansfaa Property - Jual & Sewa Rumah</title>
+
+    <!-- Link ke file CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="container">
+        <div class="logo-area">
+          <img src="logoAP.png" alt="Logo Ansfaa Property" class="logo-img" />
+          <h1 class="logo-text">Ansfaa Property</h1>
+        </div>
+        <!-- Tombol hamburger -->
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <nav class="main-nav" id="nav-menu">
+          <ul>
+            <li><a href="#hero" class="active">Beranda</a></li>
+            <li><a href="#listing">Properti</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-section fade-in">
+      <div class="container">
+        <h2>Temukan Rumah Impian Anda Bersama Ansfaa Property</h2>
+        <p>Pilihan terbaik untuk rumah nyaman masa depan Anda.</p>
+        <a href="#listing" class="btn btn-primary">Lihat Properti</a>
+      </div>
+    </section>
+
+    <!-- LISTING -->
+    <section id="listing" class="property-listing fade-in">
+      <div class="container">
+        <h2 class="section-title">Properti Pilihan Kami</h2>
+        <div class="property-container">
+          <div class="property-card">
+            <img
+              src="https://picsum.photos/400/250?random=1"
+              alt="Rumah minimalis di Semarang"
+            />
+            <div class="card-content">
+              <h3>Rumah Minimalis di Semarang</h3>
+              <p>3 Kamar tidur | 2 Kamar mandi | 120m²</p>
+              <p class="price">Rp 850.000.000</p>
+              <a href="#" class="btn btn-detail">Detail</a>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <img
+              src="https://picsum.photos/400/250?random=2"
+              alt="Apartemen mewah di Jakarta"
+            />
+            <div class="card-content">
+              <h3>Apartemen Mewah di Jakarta</h3>
+              <p>2 Kamar tidur | 1 Kamar mandi | 90m²</p>
+              <p class="price">Rp 1.200.000.000</p>
+              <a href="#" class="btn btn-detail">Detail</a>
+            </div>
+          </div>
+
+          <div class="property-card">
+            <img
+              src="https://picsum.photos/400/250?random=3"
+              alt="Villa Nyaman di Bali"
+            />
+            <div class="card-content">
+              <h3>Villa Nyaman di Bali</h3>
+              <p>4 Kamar tidur | 3 Kamar mandi | 200m²</p>
+              <p class="price">Rp 2.500.000.000</p>
+              <a href="#" class="btn btn-detail">Detail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section fade-in">
+      <div class="container">
+        <h2 class="section-title">Tentang Kami</h2>
+        <p>
+          <strong>Ansfaa Property</strong> adalah perusahaan properti terpercaya
+          yang berkomitmen membantu Anda menemukan rumah impian dengan mudah dan
+          aman. Kami menyediakan layanan jual, beli, dan sewa rumah di seluruh
+          Indonesia dengan tim profesional yang siap membantu Anda setiap saat.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section fade-in">
+      <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p>
+          Jika Anda tertarik atau ingin konsultasi, jangan ragu untuk
+          menghubungi kami:
+        </p>
+        <ul class="contact-info">
+          <li>📍 Alamat: Jl. Pahlawan No. 22, Demak</li>
+          <li>📞 Telepon: 0812-6865-0031</li>
+          <li>✉️ Email: info@ansfaaproperty.com</li>
+        </ul>
+        <a href="mailto:info@ansfaaproperty.com" class="btn btn-primary"
+          >Kirim Pesan</a
+        >
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer fade-in">
+      <div class="container">
+        <p>&copy; 2025 Ansfaa Property | Hak Cipta Dilindungi.</p>
+      </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+      // Fade-in animation
+      const fadeElements = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      fadeElements.forEach((el) => observer.observe(el));
+
+      // Scroll aktif menu
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".main-nav a");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 120;
+          if (pageYOffset >= sectionTop) current = section.getAttribute("id");
+        });
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current)
+            link.classList.add("active");
+        });
+      });
+
+      // Menu toggle - FIXED VERSION
+      const menuToggle = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-menu");
+
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener("click", (e) => {
+          e.stopPropagation(); // Mencegah event bubbling
+          navMenu.classList.toggle("show");
+          menuToggle.textContent = navMenu.classList.contains("show")
+            ? "✕"
+            : "☰";
+        });
+
+        // Tutup menu ketika klik di luar
+        document.addEventListener("click", (e) => {
+          if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+            navMenu.classList.remove("show");
+            menuToggle.textContent = "☰";
+          }
+        });
+
+        // Tutup menu setelah klik link (untuk mobile)
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            navMenu.classList.remove("show");
+            menuToggle.textContent = "☰";
+          });
+        });
+      }
+
+      // Smooth scroll untuk anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
